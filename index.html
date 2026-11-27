@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101010">
+  <title>BLACK BARBER — Мужской барбершоп</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: #101010; color: #f5f5f5; font-family: Arial, sans-serif; line-height: 1.5; }
+    header { padding: 20px 7%; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #333; }
+    .logo { color: #d6a84b; font-size: 22px; font-weight: 800; letter-spacing: 3px; }
+    header a { color: #fff; text-decoration: none; }
+    .hero { min-height: 390px; display: grid; place-content: center; text-align: center; padding: 70px 20px; background: linear-gradient(#000b,#000c), url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1600') center/cover; }
+    .hero h1 { font-size: clamp(34px, 7vw, 60px); line-height: 1.1; margin-bottom: 18px; }
+    .gold { color: #d6a84b; }
+    .hero p { color: #ddd; font-size: 18px; }
+    .btn { display: inline-block; margin-top: 25px; padding: 14px 28px; background: #d6a84b; color: #111; border: 0; border-radius: 5px; font-weight: 800; text-decoration: none; cursor: pointer; }
+    section { padding: 58px 7%; }
+    h2 { text-align: center; font-size: 30px; margin-bottom: 32px; }
+    .services { display: grid; grid-template-columns: repeat(auto-fit,minmax(210px,1fr)); gap: 18px; max-width: 950px; margin: auto; }
+    .card { background: #1c1c1c; border: 1px solid #393939; border-radius: 10px; padding: 28px 18px; text-align: center; }
+    .card h3 { color: #d6a84b; margin-bottom: 12px; }
+    .price { font-size: 27px; font-weight: 800; }
+    .booking { max-width: 540px; margin: auto; background: #1c1c1c; padding: 28px; border: 1px solid #393939; border-radius: 12px; }
+    label { display: block; margin: 14px 0 6px; }
+    input, select { width: 100%; padding: 14px; background: #292929; color: #fff; border: 1px solid #555; border-radius: 5px; font-size: 16px; }
+    .total { text-align: center; color: #d6a84b; font-size: 24px; font-weight: 800; margin: 22px 0 4px; }
+    .booking button { width: 100%; font-size: 15px; }
+    .note { max-width: 540px; margin: 16px auto 0; color: #aaa; font-size: 13px; text-align: center; }
+    footer { padding: 28px 15px; text-align: center; background: #080808; color: #aaa; }
+    @media (max-width: 480px) { header { padding: 17px 5%; } .logo { font-size: 18px; } section { padding: 45px 5%; } .booking { padding: 20px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">BLACK BARBER</div>
+    <a href="#booking">Записаться</a>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1>ТВОЙ СТИЛЬ — <span class="gold">НАШЕ ДЕЛО</span></h1>
+      <p>Мужские стрижки и оформление бороды</p>
+      <a class="btn" href="#booking">ЗАПИСАТЬСЯ</a>
+    </div>
+
+    <section id="services">
+      <h2>НАШИ УСЛУГИ</h2>
+      <div class="services">
+        <article class="card">
+          <h3>Мужская стрижка</h3>
+          <p class="price">1 500 ₽</p>
+        </article>
+        <article class="card">
+          <h3>Оформление бороды</h3>
+          <p class="price">2 000 ₽</p>
+        </article>
+        <article class="card">
+          <h3>Стрижка + борода</h3>
+          <p class="price">3 500 ₽</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="booking">
+      <h2>ОНЛАЙН-ЗАПИСЬ</h2>
+      <form class="booking" id="bookingForm">
+        <label for="name">Ваше имя</label>
+        <input id="name" name="name" type="text" placeholder="Введите имя" autocomplete="name" required>
+
+        <label for="phone">Номер телефона</label>
+        <input id="phone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel" required>
+
+        <label for="service">Выберите услугу</label>
+        <select id="service" name="service">
+          <option value="1500">Мужская стрижка — 1 500 ₽</option>
+          <option value="2000">Оформление бороды — 2 000 ₽</option>
+          <option value="3500">Стрижка + борода — 3 500 ₽</option>
+        </select>
+
+        <label for="date">Дата записи</label>
+        <input id="date" name="date" type="date" required>
+
+        <label for="time">Время записи</label>
+        <select id="time" name="time" required>
+          <option value="">Выберите время</option>
+          <option>10:00</option><option>11:00</option><option>12:00</option>
+          <option>13:00</option><option>14:00</option><option>15:00</option>
+          <option>16:00</option><option>17:00</option><option>18:00</option><option>19:00</option>
+        </select>
+
+        <div class="total">Итого: <span id="total">1 500</span> ₽</div>
+        <button class="btn" type="submit">ОТПРАВИТЬ ЗАЯВКУ</button>
+        <p id="message" role="status" style="text-align:center;margin-top:15px;color:#d6a84b"></p>
+      </form>
+      <p class="note">Демонстрационная форма: пока заявка не отправляется владельцу. Для реальной записи нужно подключить Telegram, WhatsApp или сервис бронирования.</p>
+    </section>
+  </main>
+
+  <footer>BLACK BARBER © 2026<br>Мужской стиль начинается здесь</footer>
+
+  <script>
+    const service = document.getElementById('service');
+    const total = document.getElementById('total');
+    const date = document.getElementById('date');
+    date.min = new Date().toISOString().slice(0, 10);
+    service.addEventListener('change', () => {
+      total.textContent = Number(service.value).toLocaleString('ru-RU');
+    });
+    document.getElementById('bookingForm').addEventListener('submit', (event) => {
+      event.preventDefault();
+      document.getElementById('message').textContent =
+        'Форма заполнена. Это демоверсия: заявка пока не отправлена барберу.';
+    });
+  </script>
+</body>
+</html>
